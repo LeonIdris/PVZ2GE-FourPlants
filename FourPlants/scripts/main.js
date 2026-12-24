@@ -306,7 +306,7 @@ function cellWidth(c){
 
 
 // roster
-const rosterMethods=new WeakMap()
+let rosterMethods=new WeakMap(),rosterEnabled=true
 function installRoster(ctx){
  const hooks=ctx.unsafe?.hooks
  if(!hooks?.wrapMethod||!ctx.engine?.getSystemModule)return
@@ -331,7 +331,7 @@ function installRoster(ctx){
   let installed=rosterMethods.get(target)
   if(!installed)rosterMethods.set(target,installed=new Set())
   if(installed.has(methodName))return
-  hooks.wrapMethod({target,methodName,handler})
+  hooks.wrapMethod({target,methodName,handler:op=>rosterEnabled?handler(op):op.callNext(...op.args)})
   installed.add(methodName)
  }
  wrap(players,'getPlantProgressByID',({args,callNext})=>{
@@ -344,16 +344,16 @@ function installRoster(ctx){
   return new Proxy(props,{
    ownKeys(target){
     const names=Reflect.ownKeys(target)
-    return Object.isExtensible(target)?[...new Set([...names,...keys])]:names
+    return rosterEnabled&&Object.isExtensible(target)?[...new Set([...names,...keys])]:names
    },
-   has(target,key){return keys.includes(key)||Reflect.has(target,key)},
+   has(target,key){return (rosterEnabled&&keys.includes(key))||Reflect.has(target,key)},
    getOwnPropertyDescriptor(target,key){
     const d=Reflect.getOwnPropertyDescriptor(target,key)
-    if(!keys.includes(key)||(d?!d.configurable:!Object.isExtensible(target)))return d
+    if(!rosterEnabled||!keys.includes(key)||(d?!d.configurable:!Object.isExtensible(target)))return d
     return {value:unlocked(target,key),enumerable:true,configurable:true,writable:false}
    },
    get(target,key){
-   return keys.includes(key)?unlocked(target,key):Reflect.get(target,key)
+   return rosterEnabled&&keys.includes(key)?unlocked(target,key):Reflect.get(target,key)
   }})
  })
  wrap(players,'getObtainedPlantTypes',({args,callNext})=>{
@@ -918,6 +918,7 @@ function connectSandbox(ctx){
  try{CardFeature=module('CardFeature')?.CardFeature}catch{CardFeature=null}
 }
 function syncSandbox(){
+ if(!rosterEnabled)return false
  for(let i=0;i<ids.length;i++){
   const key=code(i),id=plantEnum?.[key]
   if(!Number.isInteger(id)||plantEnum[id]!==key)continue
@@ -932,7 +933,18 @@ function syncSandbox(){
  if(missing.length)list.push(...missing)
  return wanted.every(id=>list.includes(id))
 }
+function deactivateRoster(){
+ rosterEnabled=false
+ rosterMethods=new WeakMap()
+ const list=sandboxWindow?.plantList
+ if(!Array.isArray(list))return
+ const names=ids.map((_,i)=>code(i))
+ for(let i=list.length-1;i>=0;i--){
+  if(names.includes(plantEnum?.[list[i]]))list.splice(i,1)
+ }
+}
 function monitorSandbox(ctx){
+ ctx.events?.onDispose?.(deactivateRoster)
  let ready=false,checks=0
  function check(){
   try{
@@ -948,6 +960,7 @@ function monitorSandbox(ctx){
 
 export default {
  startup(ctx){
+  rosterEnabled=true
   cc=ctx.engine.getCc()
   startTintFallback(ctx)
   try{soundSettings=ctx.engine.getSystemModule('chunks:///_virtual/SoundsController.ts')?.SoundFXController}catch{}

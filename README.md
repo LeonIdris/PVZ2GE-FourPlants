@@ -1,6 +1,6 @@
 # PvZ2 GE · 四株移植（一阶）
 
-[下载 FourPlants-0.9.20.zip](https://github.com/LeonIdris/PVZ2GE-FourPlants/releases/download/v0.9.20/FourPlants-0.9.20.zip)
+[下载 FourPlants-0.9.21.zip](https://github.com/LeonIdris/PVZ2GE-FourPlants/releases/download/v0.9.21/FourPlants-0.9.21.zip)
 
 把国际版的尖刺秋葵、欧石楠和中文版的杜英投手、芦藜药师带到 PvZ2 Gardendless。四株植物固定为一阶，每次载入模组时自动激活，无需手动解锁，不写入存档，不进入花园。杜英投手和芦藜药师默认使用装扮版叶绿素技能。图鉴里可以查看各自的索敌方式。
 
@@ -12,17 +12,24 @@
 
 如果遇到异常，欢迎在 [Issues](https://github.com/LeonIdris/PVZ2GE-FourPlants/issues) 留下游戏版本、关卡、植物和复现步骤。能附上截图或录像就更好了。
 
+## 启用与停用
+
+启用模组并重启 GE 后自动获得四株植物。停用并重启后，四株自动从可用列表中移除。再次启用即可恢复。模组不向存档写入解锁记录。
+
+四株使用独立标识。官方实体框架在原生植物之后连续分配运行时编号，游戏更新或模组组合变化时编号可能改变。请勿依赖固定数字编号。
+
 ## 安装
 
 1. 使用支持 GP Next 模组 API v2 的 GE，开启 JS Modding，并安装、启用 Official Entity Framework（pvzge.entities）。
-2. 下载发布页中的 FourPlants-0.9.20.zip，保持压缩格式。请勿使用 GitHub 自动生成的 Source code 压缩包。
+2. 下载发布页中的 FourPlants-0.9.21.zip，保持压缩格式。请勿使用 GitHub 自动生成的 Source code 压缩包。
 3. 在 GP Next 的「模组」页选择「导入 ZIP」，启用模组并重启游戏。升级时只保留一个版本。
 
 ## 版本与校验
 
-0.9.20 已通过 24 组自动化检查，尚未完成全部场景的实机回归测试。
+0.9.21 已通过 24 组自动化检查，尚未完成全部场景的实机回归测试。
 
-安装包 SHA-256 为 377EE08FE75CD7D1CCC8195C2C2D84BA42328609D926E6B4DA6D1B55296E0D39。
+安装包 SHA-256 为 0D771E6BA370E1D15F31F3921359F7B6208B3B2B7C052E6A06E89C51419071BB。
 
 本项目为非官方玩家模组，原作角色、美术与音频等素材的权利归各自权利人所有。
+
 
