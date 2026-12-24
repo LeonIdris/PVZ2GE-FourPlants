@@ -1,0 +1,524 @@
+{
+  "formatVersion": 1,
+  "resources": [
+    {
+      "id": "pokra-body",
+      "kind": "dragonbones",
+      "skeleton": "pokra_ske.json",
+      "atlas": "pokra_tex.json",
+      "texture": "pokra.png",
+      "armature": "Body"
+    },
+    {
+      "id": "heathseeker-body",
+      "kind": "dragonbones",
+      "skeleton": "heathseeker_ske.json",
+      "atlas": "heathseeker_tex.json",
+      "texture": "heathseeker.png",
+      "armature": "Body"
+    },
+    {
+      "id": "elaeocarpus-body",
+      "kind": "dragonbones",
+      "skeleton": "elaeocarpus_ske.json",
+      "atlas": "elaeocarpus_tex.json",
+      "texture": "elaeocarpus.png",
+      "armature": "Body"
+    },
+    {
+      "id": "convallariachemist-body",
+      "kind": "dragonbones",
+      "skeleton": "convallariachemist_ske.json",
+      "atlas": "convallariachemist_tex.json",
+      "texture": "convallariachemist.png",
+      "armature": "Body"
+    },
+    {
+      "kind": "audio",
+      "id": "sfx-635418236",
+      "path": "audio/635418236.wav"
+    },
+    {
+      "kind": "audio",
+      "id": "sfx-38660106",
+      "path": "audio/38660106.wav"
+    },
+    {
+      "kind": "audio",
+      "id": "sfx-449029223",
+      "path": "audio/449029223.wav"
+    },
+    {
+      "kind": "audio",
+      "id": "sfx-557500896",
+      "path": "audio/557500896.wav"
+    },
+    {
+      "kind": "audio",
+      "id": "sfx-689309119",
+      "path": "audio/689309119.wav"
+    },
+    {
+      "kind": "audio",
+      "id": "sfx-154669995",
+      "path": "audio/154669995.wav"
+    },
+    {
+      "kind": "audio",
+      "id": "sfx-377678968",
+      "path": "audio/377678968.wav"
+    },
+    {
+      "kind": "audio",
+      "id": "sfx-475938656",
+      "path": "audio/475938656.wav"
+    },
+    {
+      "kind": "audio",
+      "id": "sfx-170714313",
+      "path": "audio/170714313.wav"
+    },
+    {
+      "kind": "audio",
+      "id": "sfx-245228723",
+      "path": "audio/245228723.wav"
+    },
+    {
+      "kind": "audio",
+      "id": "sfx-58377480",
+      "path": "audio/58377480.wav"
+    },
+    {
+      "kind": "audio",
+      "id": "sfx-937486471",
+      "path": "audio/937486471.wav"
+    },
+    {
+      "kind": "audio",
+      "id": "sfx-1057341946",
+      "path": "audio/1057341946.wav"
+    },
+    {
+      "kind": "audio",
+      "id": "sfx-130624531",
+      "path": "audio/130624531.wav"
+    },
+    {
+      "kind": "audio",
+      "id": "sfx-258411163",
+      "path": "audio/258411163.wav"
+    },
+    {
+      "kind": "audio",
+      "id": "sfx-252041308",
+      "path": "audio/252041308.wav"
+    },
+    {
+      "kind": "audio",
+      "id": "sfx-481127417",
+      "path": "audio/481127417.wav"
+    },
+    {
+      "kind": "audio",
+      "id": "sfx-720586589",
+      "path": "audio/720586589.wav"
+    },
+    {
+      "kind": "audio",
+      "id": "sfx-963202047",
+      "path": "audio/963202047.wav"
+    },
+    {
+      "kind": "audio",
+      "id": "sfx-76741747",
+      "path": "audio/76741747.wav"
+    },
+    {
+      "kind": "audio",
+      "id": "sfx-611827534",
+      "path": "audio/611827534.wav"
+    },
+    {
+      "kind": "audio",
+      "id": "sfx-115809512",
+      "path": "audio/115809512.wav"
+    },
+    {
+      "kind": "audio",
+      "id": "sfx-1058665109",
+      "path": "audio/1058665109.wav"
+    },
+    {
+      "kind": "audio",
+      "id": "sfx-161281276",
+      "path": "audio/161281276.wav"
+    }
+  ],
+  "entities": [
+    {
+      "id": "pokra",
+      "kind": "plant",
+      "behavior": "garden.fourports:pokra",
+      "visual": "pokra-body",
+      "feature": {
+        "NAME": {
+          "zh": "秋葵",
+          "en": "Pokra"
+        },
+        "ZENGARDEN": {
+          "PlantPlace": "none",
+          "FixedWeight": 0
+        }
+      },
+      "properties": {
+        "Toughness": 300,
+        "SunCost": 175,
+        "Cooldown": 7,
+        "CooldownFrom": 1,
+        "Family": "Sharp",
+        "MintBoostedProps": {
+          "SpeedMult": 1,
+          "ResistanceMult": 1,
+          "Plantfood": false
+        }
+      },
+      "listed": true,
+      "almanac": {
+        "BriefIntroduction": {
+          "zh": "加速连刺，贯穿目标",
+          "en": "Piercing stabs that speed up"
+        },
+        "Introduction": {
+          "zh": "秋葵的连刺能穿透僵尸，让它们行动迟缓。连刺过后，她会发射一根强力尖刺，稍作休息后再来一轮。",
+          "en": "Pokras deliver piercing, zombie-stalling jabs that add up to a powerful spike launch, then they rest momentarily before starting again."
+        },
+        "Chat": {
+          "zh": "秋葵好斗，是个天生的拳手。为了赢，她可不怕朝腰带以下的部位出拳。当然，她不会这么做，因为那是犯规。可她才不怕呢。“这点得说清楚。”她说，眼里闪着坚定的光。",
+          "en": "Pokra’s scrappy, she’s a fighter, she’s not afraid to jab below the belt to get the job done. She won’t, because that would be cheating, but she’s not afraid to. “Just so we’re clear,” she says with a resolute glint in her eye."
+        },
+        "Special": [
+          {
+            "NAME": {
+              "zh": "索敌",
+              "en": "Targeting"
+            },
+            "DESCRIPTION": {
+              "zh": "连刺攻击前方两格内的所有目标，收招尖刺和叶绿素尖刺贯穿前方整行。",
+              "en": "Stabs all targets up to two tiles ahead. Finishing spikes and Plant Food spikes pierce the lane ahead."
+            }
+          },
+          {
+            "NAME": {
+              "zh": "叶绿素",
+              "en": "Plant Food"
+            },
+            "DESCRIPTION": {
+              "zh": "发射数根强力尖刺，穿透僵尸并使其减速。",
+              "en": "Launches several powerful spikes that both pierces and slows zombies."
+            }
+          }
+        ],
+        "Elements": [
+          {
+            "TYPE": "SUNCOST"
+          },
+          {
+            "TYPE": "RECHARGE"
+          },
+          {
+            "TYPE": "TOUGHNESS"
+          }
+        ]
+      },
+      "sounds": {
+        "start1": "sfx-635418236",
+        "start2": "sfx-38660106",
+        "jab1": "sfx-449029223",
+        "jab2": "sfx-557500896",
+        "jab3": "sfx-689309119",
+        "impact1": "sfx-154669995",
+        "impact2": "sfx-377678968",
+        "impact3": "sfx-475938656",
+        "finisher": "sfx-170714313"
+      }
+    },
+    {
+      "id": "heathseeker",
+      "kind": "plant",
+      "behavior": "garden.fourports:heathseeker",
+      "visual": "heathseeker-body",
+      "feature": {
+        "NAME": {
+          "zh": "欧石楠",
+          "en": "Heath Seeker"
+        },
+        "ZENGARDEN": {
+          "PlantPlace": "none",
+          "FixedWeight": 0
+        }
+      },
+      "properties": {
+        "Toughness": 300,
+        "SunCost": 125,
+        "Cooldown": 20,
+        "CooldownFrom": 0.5,
+        "Family": "Sharp",
+        "MintBoostedProps": {
+          "SpeedMult": 1,
+          "ResistanceMult": 1,
+          "Plantfood": false
+        }
+      },
+      "listed": true,
+      "almanac": {
+        "BriefIntroduction": {
+          "zh": "释放一阵追踪飞镖",
+          "en": "Storm of homing darts."
+        },
+        "Introduction": {
+          "zh": "欧石楠是矛薄荷家族的一次性植物，会爆发出一阵能追踪并穿透目标的飞镖。",
+          "en": "Heath Seekers are Spear-mint family instant-use plants that burst into a storm of homing, piercing darts."
+        },
+        "Chat": {
+          "zh": "欧石楠一直相信，两点之间最短的距离是一条精心设计的曲线，既能穿过好几个僵尸，看起来又漂亮。不用说，几何课可让她们吃尽了苦头。",
+          "en": "Heath Seekers have always believed that the shortest distance between two points is an elaborately curved path that passes through several zombies and also looks pretty. Needless to say, they're struggling in geometry class."
+        },
+        "Special": [
+          {
+            "NAME": {
+              "zh": "索敌",
+              "en": "Targeting"
+            },
+            "DESCRIPTION": {
+              "zh": "飞镖在全场追踪目标，每枚最多命中三个不同目标。",
+              "en": "Darts seek targets across the lawn. Each can hit up to three different targets."
+            }
+          },
+          {
+            "NAME": {
+              "zh": "叶绿素",
+              "en": "Plant Food"
+            },
+            "DESCRIPTION": {
+              "zh": "无法使用叶绿素。",
+              "en": "No Plant Food effect."
+            }
+          }
+        ],
+        "Elements": [
+          {
+            "TYPE": "SUNCOST"
+          },
+          {
+            "TYPE": "RECHARGE"
+          },
+          {
+            "TYPE": "TOUGHNESS"
+          }
+        ]
+      },
+      "sounds": {
+        "release1": "sfx-245228723",
+        "release2": "sfx-58377480",
+        "impact1": "sfx-937486471",
+        "impact2": "sfx-1057341946",
+        "impact3": "sfx-130624531"
+      }
+    },
+    {
+      "id": "elaeocarpus",
+      "kind": "plant",
+      "behavior": "garden.fourports:elaeocarpus",
+      "visual": "elaeocarpus-body",
+      "feature": {
+        "NAME": {
+          "zh": "杜英投手",
+          "en": "Elaeocarpus"
+        },
+        "ZENGARDEN": {
+          "PlantPlace": "none",
+          "FixedWeight": 0
+        }
+      },
+      "properties": {
+        "Toughness": 300,
+        "SunCost": 200,
+        "Cooldown": 10,
+        "Family": "Lobber",
+        "MintBoostedProps": {
+          "SpeedMult": 1,
+          "ResistanceMult": 1,
+          "Plantfood": false
+        }
+      },
+      "listed": true,
+      "almanac": {
+        "BriefIntroduction": {
+          "zh": "当僵尸在远处时会发射弹射子弹，近距离会秒杀低血量僵尸",
+          "en": "Fires bouncing shots at distant zombies and instantly defeats nearby zombies with low health."
+        },
+        "Introduction": {
+          "zh": "当僵尸在远处时会发射弹射子弹，近距离会秒杀低血量僵尸",
+          "en": "Fires bouncing shots at distant zombies and instantly defeats nearby zombies with low health."
+        },
+        "Chat": {
+          "zh": "杜英投手是国家一级运动员，每遇到一棵新植物，杜英都会问他们:\"生命在于运动，要和我对打羽毛球吗？\"",
+          "en": "Elaeocarpus is a national first-class athlete. Every time he meets a new plant, he asks, “Life is all about exercise. Want to play badminton with me?”"
+        },
+        "Special": [
+          {
+            "NAME": {
+              "zh": "索敌",
+              "en": "Targeting"
+            },
+            "DESCRIPTION": {
+              "zh": "优先攻击本行前方最近的目标。三格内扣杀，更远时远投，球可弹向后方的下一个目标。",
+              "en": "Targets the closest foe ahead in the lane. Smashes within three tiles. Longer shots can bounce to the next target behind it."
+            }
+          },
+          {
+            "NAME": {
+              "zh": "植物特征",
+              "en": "Plant trait"
+            },
+            "DESCRIPTION": {
+              "zh": "白色植物",
+              "en": "White plant"
+            }
+          },
+          {
+            "NAME": {
+              "zh": "叶绿素",
+              "en": "Plant Food"
+            },
+            "DESCRIPTION": {
+              "zh": "杜英投手暂时改变攻击模式，会打出横向旋转的球，在击中僵尸后生成一个连续造成多次伤害的旋风，旋风移动1整行。",
+              "en": "Temporarily switches to spinning shots. On impact, each shot creates a whirlwind that hits repeatedly as it travels the entire lane."
+            }
+          }
+        ],
+        "Elements": [
+          {
+            "TYPE": "SUNCOST"
+          },
+          {
+            "TYPE": "RECHARGE"
+          },
+          {
+            "TYPE": "TOUGHNESS"
+          }
+        ]
+      },
+      "sounds": {
+        "throw1": "sfx-258411163",
+        "throw2": "sfx-252041308",
+        "attack": "sfx-481127417",
+        "smash": "sfx-720586589",
+        "nitro": "sfx-963202047",
+        "impact1": "sfx-76741747",
+        "impact2": "sfx-611827534",
+        "impact3": "sfx-115809512"
+      }
+    },
+    {
+      "id": "convallariachemist",
+      "kind": "plant",
+      "behavior": "garden.fourports:convallariachemist",
+      "visual": "convallariachemist-body",
+      "feature": {
+        "NAME": {
+          "zh": "芦藜药师",
+          "en": "Convallaria Chemist"
+        },
+        "ZENGARDEN": {
+          "PlantPlace": "none",
+          "FixedWeight": 0
+        }
+      },
+      "properties": {
+        "Toughness": 300,
+        "SunCost": 175,
+        "Cooldown": 20,
+        "Family": "Poison",
+        "MintBoostedProps": {
+          "SpeedMult": 1,
+          "ResistanceMult": 1,
+          "Plantfood": false
+        }
+      },
+      "listed": true,
+      "almanac": {
+        "BriefIntroduction": {
+          "zh": "可以对攻击范围内的僵尸造成伤害附带中毒效果",
+          "en": "Damages and poisons zombies within range."
+        },
+        "Introduction": {
+          "zh": "可以对攻击范围内的僵尸造成伤害附带中毒效果",
+          "en": "Damages and poisons zombies within range."
+        },
+        "Chat": {
+          "zh": "芦藜药师从小学医，希望可以救死扶伤，但对于僵尸，可能死亡才是解脱",
+          "en": "Convallaria Chemist has studied medicine since childhood in the hope of saving lives. For zombies, though, death may be the only relief."
+        },
+        "Special": [
+          {
+            "NAME": {
+              "zh": "索敌",
+              "en": "Targeting"
+            },
+            "DESCRIPTION": {
+              "zh": "普攻瞄准本行前方最近的目标。使用叶绿素时，从全场选取最多五个不同目标。",
+              "en": "Targets the closest foe ahead in the lane. Plant Food targets up to five distinct foes across the lawn."
+            }
+          },
+          {
+            "NAME": {
+              "zh": "特点",
+              "en": "Specialty"
+            },
+            "DESCRIPTION": {
+              "zh": "可以对攻击范围内的僵尸造成伤害附带中毒效果",
+              "en": "Damages and poisons zombies within range."
+            }
+          },
+          {
+            "NAME": {
+              "zh": "植物特征",
+              "en": "Plant trait"
+            },
+            "DESCRIPTION": {
+              "zh": "绿色植物",
+              "en": "Green plant"
+            }
+          },
+          {
+            "NAME": {
+              "zh": "叶绿素",
+              "en": "Plant Food"
+            },
+            "DESCRIPTION": {
+              "zh": "芦藜药师鼓起身体快速连续向全屏僵尸投掷5个更猛烈的毒药，造成小范围溅射伤害并对所有僵尸施加3层毒素。",
+              "en": "Puffs up and rapidly hurls five stronger potions at zombies across the lawn. Each potion deals splash damage in a small area and applies three stacks of poison to all zombies it hits."
+            }
+          }
+        ],
+        "Elements": [
+          {
+            "TYPE": "SUNCOST"
+          },
+          {
+            "TYPE": "RECHARGE"
+          },
+          {
+            "TYPE": "TOUGHNESS"
+          }
+        ]
+      },
+      "sounds": {
+        "attack": "sfx-1058665109",
+        "impact": "sfx-161281276",
+        "nitro": "sfx-963202047"
+      }
+    }
+  ]
+}

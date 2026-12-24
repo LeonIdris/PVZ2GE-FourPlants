@@ -1,0 +1,15 @@
+{
+  "uuid": "garden.fourports",
+  "name": "四株移植 · 一阶",
+  "version": "0.9.19",
+  "packFormatVersion": 1,
+  "apiVersion": 2,
+  "js": {
+    "entry": "scripts/main.js",
+    "startup": true,
+    "reloadable": false
+  },
+  "depends": [
+    "pvzge.entities"
+  ]
+}
