@@ -306,6 +306,7 @@ function cellWidth(c){
 
 
 // roster
+const rosterMethods=new WeakMap()
 function installRoster(ctx){
  const hooks=ctx.unsafe?.hooks
  if(!hooks?.wrapMethod||!ctx.engine?.getSystemModule)return
@@ -326,7 +327,12 @@ function installRoster(ctx){
   return map.get(key)
  }
  function wrap(target,methodName,handler){
-  if(typeof target?.[methodName]==='function')hooks.wrapMethod({target,methodName,handler})
+  if(typeof target?.[methodName]!=='function')return
+  let installed=rosterMethods.get(target)
+  if(!installed)rosterMethods.set(target,installed=new Set())
+  if(installed.has(methodName))return
+  hooks.wrapMethod({target,methodName,handler})
+  installed.add(methodName)
  }
  wrap(players,'getPlantProgressByID',({args,callNext})=>{
   const i=index(args[0]),owner=players.currentPlayer
@@ -335,9 +341,32 @@ function installRoster(ctx){
  wrap(players,'getPlantProgressProps',({args,callNext})=>{
   const props=callNext(...args)
   if(!props)return props
-  return new Proxy(props,{get(target,key){
+  return new Proxy(props,{
+   ownKeys(target){
+    const names=Reflect.ownKeys(target)
+    return Object.isExtensible(target)?[...new Set([...names,...keys])]:names
+   },
+   has(target,key){return keys.includes(key)||Reflect.has(target,key)},
+   getOwnPropertyDescriptor(target,key){
+    const d=Reflect.getOwnPropertyDescriptor(target,key)
+    if(!keys.includes(key)||(d?!d.configurable:!Object.isExtensible(target)))return d
+    return {value:unlocked(target,key),enumerable:true,configurable:true,writable:false}
+   },
+   get(target,key){
    return keys.includes(key)?unlocked(target,key):Reflect.get(target,key)
   }})
+ })
+ wrap(players,'getObtainedPlantTypes',({args,callNext})=>{
+  const result=callNext(...args),owner=players.currentPlayer
+  if(!owner||!result?.Types||!result.PPs)return result
+  const Types=result.Types.slice(),PPs=result.PPs.slice()
+  for(const key of keys){
+   const pos=Types.indexOf(key)
+   const record=unlocked(owner.plantProps??owner,key)
+   if(pos<0){Types.push(key);PPs.push(record)}
+   else PPs[pos]=record
+  }
+  return {...result,Types,PPs}
  })
  wrap(plants,'getPlantAlmanac',({args,callNext})=>{
   const entry=callNext(...args),i=index(args[0])
@@ -923,6 +952,7 @@ export default {
   startTintFallback(ctx)
   try{soundSettings=ctx.engine.getSystemModule('chunks:///_virtual/SoundsController.ts')?.SoundFXController}catch{}
   connectSandbox(ctx)
+  try{installRoster(ctx)}catch(e){ctx.log.warn(String(e))}
   const service=ctx.registry.resolve('pvzge.entities','entities')
   ids.forEach((id,i)=>service.registerBehavior(ns,id,(Base,media)=>class extends Base {
    specialPlantOnEnable(){
