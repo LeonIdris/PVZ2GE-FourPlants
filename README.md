@@ -1,6 +1,6 @@
 # PvZ2 GE · 四株移植（一阶）
 
-> **当前版本仍是半成品。** 四株植物可以正常游玩，适合日常娱乐，但目前还没有达到作为 GE 正式植物所需的质量标准。
+> **当前版本仍是半成品，仅供娱乐。** 目前只能保证基本玩法可以正常运行，仍可能存在尚未发现的问题。移植时没有考虑游戏平衡性，四株植物也尚未达到 GE 正式植物的质量标准。
 
 [下载 FourPlants-0.9.23.zip](https://github.com/LeonIdris/PVZ2GE-FourPlants/releases/download/v0.9.23/FourPlants-0.9.23.zip)
 
